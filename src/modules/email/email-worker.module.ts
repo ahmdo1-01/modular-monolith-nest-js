@@ -1,6 +1,7 @@
 import { Module } from '@nestjs/common';
 import { BullModule } from '@nestjs/bullmq';
 import { EmailDeliveryProcessor } from './internal/email-delivery.processor';
+import { EMAIL_QUEUE_NAME } from './internal/email.service';
 
 @Module({
   imports: [
@@ -11,7 +12,7 @@ import { EmailDeliveryProcessor } from './internal/email-delivery.processor';
       },
     }),
     BullModule.registerQueue({
-      name: 'email-events',
+      name: EMAIL_QUEUE_NAME,
     }),
   ],
   providers: [EmailDeliveryProcessor],
