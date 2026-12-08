@@ -1,6 +1,5 @@
 import { Module } from '@nestjs/common';
 import { BullModule } from '@nestjs/bullmq';
-import { EmailDeliveryProcessor } from './internal/email-delivery.processor';
 import { EmailService } from './internal/email.service';
 import { EMAIL_API } from './public/email-api.interface';
 

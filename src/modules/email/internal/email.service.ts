@@ -1,7 +1,7 @@
 import { Injectable } from '@nestjs/common';
 import { InjectQueue } from '@nestjs/bullmq';
 import { Queue } from 'bullmq';
-import { EmailPayload, IEmailApi } from '../public/email-api.interface';
+import { EmailPayload, IEmailApi, SEND_EMAIL_JOB_TAG } from '../public/email-api.interface';
 
 export const EMAIL_QUEUE_NAME = 'email-delivery'
 
@@ -13,7 +13,7 @@ export class EmailService implements IEmailApi {
  
   async sendEmail(payload: EmailPayload): Promise<{jobId: string, status: 'QUEUED'}> {
     const job = await this.emailQueue.add(
-      'send-email', 
+      SEND_EMAIL_JOB_TAG, 
       payload,
       {
         attempts: 3, 
