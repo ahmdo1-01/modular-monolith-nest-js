@@ -1,6 +1,6 @@
 import { Module } from '@nestjs/common';
 import { BullModule } from '@nestjs/bullmq';
-import { EmailDeliveryProcessor } from './modules/email/internal/email-delivery.processor';
+import { EmailDeliveryProcessor } from './internal/email-delivery.processor';
 
 @Module({
   imports: [
