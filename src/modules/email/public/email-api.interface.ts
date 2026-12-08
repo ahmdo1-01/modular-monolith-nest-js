@@ -1,0 +1,11 @@
+export interface EmailPayload {
+    to: string,
+    subject: string,
+    body: string
+}
+
+export const EMAIL_API = Symbol("EMAIL_API")
+
+export interface IEmailApi {
+    sendEmail(payload: EmailPayload): Promise<{jobId: string, status: 'QUEUED'}>
+} 
