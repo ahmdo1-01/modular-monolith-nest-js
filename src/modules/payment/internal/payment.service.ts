@@ -2,7 +2,6 @@ import { BadRequestException, Controller, Inject, Injectable, Param, ParseIntPip
 import { IPaymentApi, PAYMENT_QUEUE_NAME, PaymentInfo, PROCESS_PAYMENT_TAG } from "../public/payment.interface";
 import { Queue } from 'bullmq';
 
-@Controller("payments")
 @Injectable()
 export class PaymentsService implements IPaymentApi {
     constructor(
