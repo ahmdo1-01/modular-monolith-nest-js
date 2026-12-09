@@ -1,6 +1,9 @@
 import { Module } from '@nestjs/common';
 import { BullModule } from '@nestjs/bullmq';
-import { PAYMENT_QUEUE_NAME } from './public/payment.interface';
+import { PAYMENT_API, PAYMENT_QUEUE_NAME } from './public/payment.interface';
+import { PaymentsController } from './internal/payment.controller';
+import { PaymentsService } from './internal/payment.service';
+import { PaymentProcessor } from './internal/payment.processor';
 
 @Module({
   imports: [
@@ -14,8 +17,8 @@ import { PAYMENT_QUEUE_NAME } from './public/payment.interface';
        name: PAYMENT_QUEUE_NAME,
      }),
   ],
-  controllers: [],
-  providers: [],
-  exports: []
+  controllers: [PaymentsController],
+  providers: [PaymentsService, PaymentProcessor],
+  exports: [PAYMENT_API]
 })
 export class EmailModule {}

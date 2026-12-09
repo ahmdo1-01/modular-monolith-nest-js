@@ -1,11 +1,11 @@
 import { OnWorkerEvent, Processor, WorkerHost } from "@nestjs/bullmq";
 import { Job } from "bullmq";
-import { IPaymentApi, PAYMENT_API, PAYMENT_QUEUE_NAME, PaymentInfo, PROCESS_PAYMENT_TAG } from "../public/payment.interface";
-import { Inject } from "@nestjs/common";
+import { PAYMENT_QUEUE_NAME, PaymentInfo, PROCESS_PAYMENT_TAG } from "../public/payment.interface";
+import { PaymentsService } from "./payment.service";
 
 @Processor(PAYMENT_QUEUE_NAME)
 export class PaymentProcessor extends WorkerHost {
-    constructor(@Inject(PAYMENT_API) private readonly payment_api: IPaymentApi) {
+    constructor(private readonly payment_service: PaymentsService) {
         super()
     }
     async process(job: Job) {
@@ -19,6 +19,6 @@ export class PaymentProcessor extends WorkerHost {
 
   @OnWorkerEvent('completed')
   onCompleted(job: Job<PaymentInfo>) {
-    this.payment_api.onUserPaymentProcessed(job.data)
+    this.payment_service.onUserPaymentProcessed(job.data)
   }
 }
