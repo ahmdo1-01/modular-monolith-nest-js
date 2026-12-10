@@ -1,19 +1,19 @@
 import { Module } from '@nestjs/common';
 import { BullModule } from '@nestjs/bullmq';
-import { EmailService } from './internal/email.service';
+import { EMAIL_QUEUE_NAME, EmailService } from './internal/email.service';
 import { EMAIL_API } from './public/email-api.interface';
 
 @Module({
   imports: [
-     BullModule.registerQueue({
-        name: 'email-delivery',
-        defaultJobOptions: {
-            attempts: 3,
-            backoff: {type: 'exponential', delay: 1000},
-            removeOnComplete: true,
-            removeOnFail: true // No need to have dead letter queues for now
-        },
-     }),
+      BullModule.forRoot({
+         connection: {
+           host: '127.0.0.1',
+           port: 6379,
+         },
+       }),
+       BullModule.registerQueue({
+         name: EMAIL_QUEUE_NAME,
+       }),
   ],
   controllers: [],
   providers: [
