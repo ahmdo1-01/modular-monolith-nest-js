@@ -16,6 +16,6 @@ export class PaymentsController {
 
     @Get("userid/:id") 
     retrievePaymentInfoForUser(@Param("id", ParseIntPipe) userId: string) {
-        
+        return this.payment_service.retrieveUserPaymentInfoInProcessing(userId)
     }
 }

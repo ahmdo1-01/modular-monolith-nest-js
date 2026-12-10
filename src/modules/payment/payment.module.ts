@@ -18,7 +18,10 @@ import { PaymentProcessor } from './internal/payment.processor';
      }),
   ],
   controllers: [PaymentsController],
-  providers: [PaymentsService, PaymentProcessor],
+  providers: [PaymentsService, PaymentProcessor, {
+    provide: PAYMENT_API,
+    useExisting: PaymentsService
+  }],
   exports: [PAYMENT_API]
 })
 export class EmailModule {}
